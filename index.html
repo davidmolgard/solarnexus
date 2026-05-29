@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarNexus Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- HEADER -->
+    <header id="header">
+        <div class="header-top">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="assets/images/logo.png" alt="SolarNexus">
+                    <span class="plan-badge">Sales Pro</span>
+                </div>
+                
+                <div class="session-info">
+                    <span><a href="#">Sunlux</a></span>
+                    <span class="divider">&middot;</span>
+                    <div class="user-menu">
+                        <button id="user-menu-trigger" class="user-menu-btn">
+                            Rob Martinez <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <ul class="dropdown-menu" id="user-menu">
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Settings</a></li>
+                            <li><a href="#">Sign Out</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="header-links">
+                    <a href="#">Setup Guide</a>
+                    <span>|</span>
+                    <a href="#">Advanced Search</a>
+                    <span>|</span>
+                    <a href="#">Help</a>
+                    <span>|</span>
+                    <a href="#">Exit Account</a>
+                </div>
+
+                <form class="search-form">
+                    <input 
+                        type="text" 
+                        placeholder="Search for Job #, Name, Address..." 
+                        class="search-input"
+                    >
+                    <button type="submit" class="search-btn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- MAIN NAVIGATION -->
+        <nav class="main-navigation">
+            <div class="nav-items">
+                <a href="#" class="nav-item active">Home</a>
+                <a href="#" class="nav-item has-submenu" data-menu="operations">
+                    Operations <i class="fas fa-chevron-down"></i>
+                </a>
+                <a href="#" class="nav-item has-submenu" data-menu="resources">
+                    Resources <i class="fas fa-chevron-down"></i>
+                </a>
+                <a href="#" class="nav-item has-submenu" data-menu="administration">
+                    Administration <i class="fas fa-chevron-down"></i>
+                </a>
+            </div>
+        </nav>
+
+        <!-- SUBMENUS -->
+        <div class="submenu-container">
+            <ul class="submenu" id="submenu-operations" style="display: none;">
+                <li><a href="#">Tasks</a></li>
+                <li><a href="#">Sales</a></li>
+                <li><a href="#">Sold Projects</a></li>
+                <li><a href="#">Orders</a></li>
+                <li><a href="#">Contacts</a></li>
+                <li><a href="#">Reports</a></li>
+            </ul>
+            <ul class="submenu" id="submenu-resources" style="display: none;">
+                <li><a href="#">Regulatory Bodies</a></li>
+                <li><a href="#">Company Documents</a></li>
+                <li><a href="#">Company Information</a></li>
+                <li><a href="#">Company Catalog</a></li>
+                <li><a href="#">Public Catalog</a></li>
+                <li><a href="#">Service Offerings</a></li>
+                <li><a href="#">Solution Templates</a></li>
+            </ul>
+            <ul class="submenu" id="submenu-administration" style="display: none;">
+                <li><a href="#">Users</a></li>
+                <li><a href="#">Workgroups</a></li>
+                <li><a href="#">Subscription</a></li>
+                <li><a href="#">Integrations</a></li>
+                <li><a href="#">Project Settings</a></li>
+                <li><a href="#">Job Processes</a></li>
+                <li><a href="#">Lead and Job Data</a></li>
+                <li><a href="#">Document Templates</a></li>
+                <li><a href="#">Form Templates</a></li>
+                <li><a href="#">Finance Companies</a></li>
+                <li><a href="#">Finance Programs</a></li>
+                <li><a href="#">Payment Schedules</a></li>
+                <li><a href="#">Incentives</a></li>
+                <li><a href="#">Suppliers</a></li>
+                <li><a href="#">Energy Profiles</a></li>
+                <li><a href="#">Storage Dispatch Strategies</a></li>
+                <li><a href="#">Utility Tariffs</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="wrapper">
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+            <h1>My Information</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary">New Lead</button>
+            </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div id="messages" class="message-box"></div>
+
+        <div class="dashboard-content">
+            <!-- LEFT COLUMN -->
+            <div class="dashboard-left">
+                <!-- ANNOUNCEMENTS -->
+                <section class="content-rollup">
+                    <h2 class="rollup-header" data-toggle="announcements">
+                        <span>Sunlux Announcements</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </h2>
+                    <div class="rollup-content" id="announcements" style="display: none;">
+                        <p>No announcements at this time.</p>
+                    </div>
+                </section>
+
+                <!-- NOTIFICATIONS -->
+                <section class="content-rollup">
+                    <h2 class="rollup-header" data-toggle="notifications">
+                        <span>My Notifications</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </h2>
+                    <div class="rollup-content" id="notifications" style="display: none;">
+                        <p>No new notifications.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- RIGHT COLUMN -->
+            <div class="dashboard-right">
+                <!-- RECENT JOBS -->
+                <section class="content-box">
+                    <h2 class="box-header">Recent Jobs</h2>
+                    <div class="box-content">
+                        <ul class="job-list">
+                            <li>No projects viewed yet.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SALES CHART -->
+                <section class="content-box">
+                    <h2 class="box-header">
+                        Sales
+                        <i class="fas fa-info-circle info-icon" title="Chart includes all currently active sales opportunities"></i>
+                    </h2>
+                    <div class="box-content">
+                        <div class="sales-total">308 Active</div>
+                        <div class="sales-chart">
+                            <svg width="300" height="200" viewBox="0 0 383 245" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Lead Created -->
+                                <path d="M191,125 L91,125 A100,100 0 0,1 92,115 z" fill="#FD8800"></path>
+                                <text x="81" y="119" fill="black" text-anchor="end" font-size="12">Lead</text>
+                                <text x="81" y="128" fill="black" text-anchor="end" font-size="11">Created - 5</text>
+                                
+                                <!-- Lead Qualified -->
+                                <path d="M191,125 L92,115 A100,100 0 1,1 92,135 z" fill="#999999"></path>
+                                <text x="311" y="125" fill="black" text-anchor="start" font-size="12">Lead</text>
+                                <text x="311" y="134" fill="black" text-anchor="start" font-size="11">Qualified - 298</text>
+                                
+                                <!-- Proposed -->
+                                <path d="M191,125 L92,135 A100,100 0 0,1 91,125 z" fill="#BA7714"></path>
+                                <text x="71" y="136" fill="black" text-anchor="end" font-size="12">Proposed - 5</text>
+                            </svg>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- TASKS SECTION -->
+        <section class="content-rollup full-width">
+            <h2 class="rollup-header" data-toggle="tasks">
+                <span>My Tasks</span>
+                <i class="fas fa-chevron-down"></i>
+            </h2>
+            <div class="rollup-content" id="tasks" style="display: none;">
+                <p>No tasks assigned.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <p>
+            Copyright &copy; 2009-2026 SolarNexus, Inc. |
+            <a href="#">Terms of Service</a>
+        </p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
